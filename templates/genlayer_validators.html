@@ -1,0 +1,1070 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page_title }}</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121933;
+      --panel-2: #0f1730;
+      --panel-3: #0c1330;
+      --border: rgba(255,255,255,0.08);
+      --text: #e8edf7;
+      --muted: #8ea0c0;
+      --green: #2ecc71;
+      --amber: #f5b942;
+      --red: #ff5d6c;
+      --blue: #4da3ff;
+      --shadow: 0 10px 30px rgba(0,0,0,0.25);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(180deg, #09101f 0%, #0b1020 100%);
+      color: var(--text);
+      font: 14px/1.5 Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+    }
+
+    a {
+      color: var(--blue);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .wrap {
+      max-width: 1480px;
+      margin: 0 auto;
+      padding: 24px;
+    }
+
+    .page-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .title {
+      margin: 0;
+      font-size: 28px;
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+    }
+
+    .subtitle {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .updated {
+      color: var(--muted);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .card {
+      background: rgba(18, 25, 51, 0.92);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .summary-card {
+      padding: 14px 16px;
+      min-height: 92px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-width: 0;
+    }
+
+    .label {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .value {
+      font-size: 30px;
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      word-break: break-word;
+    }
+
+    .value-sm {
+      font-size: 14px;
+      line-height: 1.45;
+      font-weight: 700;
+      word-break: break-word;
+    }
+
+    .epoch-panel {
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .section-title {
+      margin: 0 0 14px;
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .epoch-sections {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 12px;
+    }
+
+    .epoch-block {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      min-width: 0;
+    }
+
+    .epoch-block h3 {
+      margin: 0 0 12px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .metric-list {
+      display: grid;
+      gap: 10px;
+    }
+
+    .metric {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+
+    .metric .k {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .metric .v {
+      font-size: 13px;
+      font-weight: 600;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .toolbar {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .toolbar-left {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    input[type="search"], select, button {
+      background: #0d1430;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      outline: none;
+      font: inherit;
+    }
+
+    input[type="search"] {
+      min-width: 280px;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    .table-wrap {
+      overflow: hidden;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      table-layout: fixed;
+    }
+
+    thead th {
+      text-align: left;
+      padding: 13px 14px;
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.02);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    tbody td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      vertical-align: middle;
+      min-width: 0;
+    }
+
+    tbody tr {
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    tbody tr:hover {
+      background: rgba(255,255,255,0.025);
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      word-break: break-all;
+      overflow-wrap: anywhere;
+    }
+
+    .validator-name {
+      font-weight: 700;
+      max-width: 220px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .validator-sub {
+      margin-top: 4px;
+      color: var(--muted);
+      font-size: 12px;
+      word-break: break-word;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      max-width: 100%;
+    }
+
+    .badge.active {
+      color: #bcffd3;
+      background: rgba(46, 204, 113, 0.12);
+      border-color: rgba(46, 204, 113, 0.28);
+    }
+
+    .badge.quarantined {
+      color: #ffe2a5;
+      background: rgba(245, 185, 66, 0.12);
+      border-color: rgba(245, 185, 66, 0.28);
+    }
+
+    .badge.banned {
+      color: #ffb6be;
+      background: rgba(255, 93, 108, 0.12);
+      border-color: rgba(255, 93, 108, 0.28);
+    }
+
+    .badge.pending {
+      color: #b6d3ff;
+      background: rgba(77, 163, 255, 0.12);
+      border-color: rgba(77, 163, 255, 0.28);
+    }
+
+    .badge.unknown {
+      color: #c7d2e8;
+      background: rgba(255,255,255,0.08);
+      border-color: rgba(255,255,255,0.12);
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .error {
+      background: rgba(255, 93, 108, 0.12);
+      color: #ffc2c8;
+      border: 1px solid rgba(255, 93, 108, 0.28);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .empty {
+      padding: 32px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 8, 20, 0.64);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+      z-index: 90;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(720px, 100vw);
+      height: 100vh;
+      background: #0d1430;
+      border-left: 1px solid var(--border);
+      box-shadow: -20px 0 40px rgba(0,0,0,0.45);
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .drawer-title {
+      margin: 0;
+      font-size: 22px;
+      line-height: 1.1;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      max-width: 540px;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    .drawer-subtitle {
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: 12px;
+      word-break: break-all;
+    }
+
+    .drawer-close {
+      min-width: 42px;
+      min-height: 42px;
+      flex: 0 0 auto;
+    }
+
+    .drawer-body {
+      padding: 18px;
+      overflow: auto;
+    }
+
+    .drawer-loading {
+      color: var(--muted);
+      padding: 8px 0 2px;
+    }
+
+    .drawer-section {
+      margin-bottom: 18px;
+    }
+
+    .drawer-section h3 {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .drawer-card {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      min-width: 0;
+    }
+
+    .drawer-card.full {
+      grid-column: 1 / -1;
+    }
+
+    .drawer-label {
+      color: var(--muted);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+
+    .drawer-value {
+      font-size: 14px;
+      line-height: 1.45;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+    }
+
+    details.debug {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    details.debug summary {
+      cursor: pointer;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      outline: none;
+      user-select: none;
+    }
+
+    pre.raw-json {
+      margin: 12px 0 0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-wrap: anywhere;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #d9e4ff;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    @media (max-width: 1360px) {
+      .summary-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .epoch-sections {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .wrap {
+        padding: 16px;
+      }
+
+      .summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .drawer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .metric {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+
+      table {
+        table-layout: auto;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .summary-grid {
+        grid-template-columns: 1fr;
+      }
+
+      input[type="search"] {
+        min-width: 100%;
+      }
+
+      .page-head {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="page-head">
+      <div>
+        <h1 class="title">GenLayer Validators</h1>
+        <div class="subtitle">Network: <strong>{{ network }}</strong></div>
+      </div>
+      <div class="updated">Updated: <span class="mono">{{ updated_at or "—" }}</span></div>
+    </div>
+
+    {% if error %}
+      <div class="error">{{ error }}</div>
+    {% endif %}
+
+    <div class="summary-grid">
+      <div class="card summary-card">
+        <div class="label">Total</div>
+        <div class="value">{{ summary.total }}</div>
+      </div>
+      <div class="card summary-card">
+        <div class="label">Active</div>
+        <div class="value">{{ summary.active }}</div>
+      </div>
+      <div class="card summary-card">
+        <div class="label">Quarantined</div>
+        <div class="value">{{ summary.quarantined }}</div>
+      </div>
+      <div class="card summary-card">
+        <div class="label">Banned</div>
+        <div class="value">{{ summary.banned }}</div>
+      </div>
+      <div class="card summary-card">
+        <div class="label">Pending</div>
+        <div class="value">{{ summary.pending }}</div>
+      </div>
+      <div class="card summary-card">
+        <div class="label">Unknown</div>
+        <div class="value">{{ summary.unknown }}</div>
+      </div>
+    </div>
+
+    <div class="card epoch-panel">
+      <h2 class="section-title">Epoch Info</h2>
+
+      <div class="epoch-sections">
+        <div class="epoch-block">
+          <h3>Current Epoch</h3>
+          <div class="metric-list">
+            <div class="metric">
+              <div class="k">Epoch</div>
+              <div class="v">{{ epoch.current_epoch or "—" }}</div>
+            </div>
+            <div class="metric">
+              <div class="k">Started</div>
+              <div class="v">{{ epoch.current_epoch_since or "—" }}</div>
+            </div>
+            <div class="metric">
+              <div class="k">Next epoch</div>
+              <div class="v">{{ epoch.next_epoch_in or "—" }}</div>
+            </div>
+            <div class="metric">
+              <div class="k">Validators</div>
+              <div class="v">{{ epoch.validators or "—" }}</div>
+            </div>
+            <div class="metric">
+              <div class="k">Weight</div>
+              <div class="v">{{ epoch.weight or "—" }}</div>
+            </div>
+            <div class="metric">
+              <div class="k">Slashed</div>
+              <div class="v">{{ epoch.slashed or "—" }}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="epoch-block">
+          <h3>Previous Epoch</h3>
+          <div class="metric-list">
+            <div class="metric">
+              <div class="k">Epoch</div>
+              <div class="v">{{ epoch.previous_epoch or "—" }}</div>
+            </div>
+            <div class="metric">
+              <div class="k">Inflation</div>
+              <div class="v">{{ epoch.inflation or "—" }}</div>
+            </div>
+            <div class="metric">
+              <div class="k">Claimed</div>
+              <div class="v">{{ epoch.claimed or "—" }}</div>
+            </div>
+            <div class="metric">
+              <div class="k">Unclaimed</div>
+              <div class="v">{{ epoch.unclaimed or "—" }}</div>
+            </div>
+            <div class="metric">
+              <div class="k">Slashed</div>
+              <div class="v">{{ epoch.previous_slashed or "—" }}</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="epoch-block">
+          <h3>Limits</h3>
+          <div class="metric-list">
+            <div class="metric">
+              <div class="k">Min epoch duration</div>
+              <div class="v">{{ epoch.min_epoch_duration or "—" }}</div>
+            </div>
+            <div class="metric">
+              <div class="k">Validator min stake</div>
+              <div class="v">{{ epoch.validator_min_stake or "—" }}</div>
+            </div>
+            <div class="metric">
+              <div class="k">Delegator min stake</div>
+              <div class="v">{{ epoch.delegator_min_stake or "—" }}</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card toolbar">
+      <div class="toolbar-left">
+        <input id="validatorSearch" type="search" placeholder="Search by validator or address">
+        <select id="statusFilter">
+          <option value="all">All statuses</option>
+          <option value="active">Active</option>
+          <option value="quarantined">Quarantined</option>
+          <option value="banned">Banned</option>
+          <option value="pending">Pending</option>
+          <option value="unknown">Unknown</option>
+        </select>
+      </div>
+      <div class="muted">Rows: <span id="rowsCount">{{ validators|length }}</span></div>
+    </div>
+
+    <div class="card table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:60px;">#</th>
+            <th style="width:240px;">Validator</th>
+            <th>Address</th>
+            <th style="width:110px;">Self</th>
+            <th style="width:110px;">Deleg</th>
+            <th style="width:110px;">Primed</th>
+            <th style="width:110px;">Weight</th>
+            <th style="width:160px;">Status</th>
+          </tr>
+        </thead>
+        <tbody id="validatorsTbody">
+          {% for row in validators %}
+          <tr
+            data-address="{{ row.address }}"
+            data-status="{{ row.status }}"
+            data-search="{{ (row.validator or '')|lower }} {{ row.address|lower }}"
+          >
+            <td>{{ row.index }}</td>
+            <td>
+              <div class="validator-name">{{ row.validator }}</div>
+              {% if row.pending %}
+                <div class="validator-sub">Pending: {{ row.pending }}</div>
+              {% endif %}
+            </td>
+            <td class="mono">{{ row.address }}</td>
+            <td>{{ row.self_stake or "—" }}</td>
+            <td>{{ row.delegated or "—" }}</td>
+            <td>{{ row.primed or "—" }}</td>
+            <td>{{ row.weight or "—" }}</td>
+            <td><span class="badge {{ row.status }}">{{ row.status_raw }}</span></td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      {% if not validators %}
+      <div class="empty">No validators loaded yet</div>
+      {% endif %}
+    </div>
+  </div>
+
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+
+  <aside id="validatorDrawer" class="drawer" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h2 id="drawerTitle" class="drawer-title">Validator</h2>
+        <div id="drawerSubtitle" class="drawer-subtitle mono">—</div>
+      </div>
+      <button id="drawerClose" class="drawer-close" type="button" aria-label="Close">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <div id="drawerLoading" class="drawer-loading">Loading validator details...</div>
+
+      <div id="drawerContent" class="hidden">
+        <div class="drawer-section">
+          <h3>Identity</h3>
+          <div class="drawer-grid">
+            <div class="drawer-card">
+              <div class="drawer-label">Moniker</div>
+              <div id="dMoniker" class="drawer-value">—</div>
+            </div>
+            <div class="drawer-card">
+              <div class="drawer-label">Current Epoch</div>
+              <div id="dEpoch" class="drawer-value">—</div>
+            </div>
+            <div class="drawer-card full">
+              <div class="drawer-label">Validator</div>
+              <div id="dValidator" class="drawer-value mono">—</div>
+            </div>
+            <div class="drawer-card full">
+              <div class="drawer-label">Owner</div>
+              <div id="dOwner" class="drawer-value mono">—</div>
+            </div>
+            <div class="drawer-card full">
+              <div class="drawer-label">Operator</div>
+              <div id="dOperator" class="drawer-value mono">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <h3>Profile</h3>
+          <div class="drawer-grid">
+            <div class="drawer-card full">
+              <div class="drawer-label">Website</div>
+              <div id="dWebsite" class="drawer-value">—</div>
+            </div>
+            <div class="drawer-card full">
+              <div class="drawer-label">Description</div>
+              <div id="dDescription" class="drawer-value">—</div>
+            </div>
+            <div class="drawer-card">
+              <div class="drawer-label">Twitter</div>
+              <div id="dTwitter" class="drawer-value">—</div>
+            </div>
+            <div class="drawer-card">
+              <div class="drawer-label">GitHub</div>
+              <div id="dGithub" class="drawer-value">—</div>
+            </div>
+            <div class="drawer-card">
+              <div class="drawer-label">Email</div>
+              <div id="dEmail" class="drawer-value">—</div>
+            </div>
+            <div class="drawer-card">
+              <div class="drawer-label">Logo</div>
+              <div id="dLogo" class="drawer-value">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <h3>Stake</h3>
+          <div class="drawer-grid">
+            <div class="drawer-card">
+              <div class="drawer-label">Validator Stake</div>
+              <div id="dVStake" class="drawer-value">—</div>
+            </div>
+            <div class="drawer-card">
+              <div class="drawer-label">Delegated Stake</div>
+              <div id="dDStake" class="drawer-value">—</div>
+            </div>
+            <div class="drawer-card">
+              <div class="drawer-label">Validator Shares</div>
+              <div id="dVShares" class="drawer-value">—</div>
+            </div>
+            <div class="drawer-card">
+              <div class="drawer-label">Delegated Shares</div>
+              <div id="dDShares" class="drawer-value">—</div>
+            </div>
+            <div class="drawer-card">
+              <div class="drawer-label">Deposit</div>
+              <div id="dVDeposit" class="drawer-value">—</div>
+            </div>
+            <div class="drawer-card">
+              <div class="drawer-label">Withdrawal</div>
+              <div id="dVWithdrawal" class="drawer-value">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <h3>State</h3>
+          <div class="drawer-grid">
+            <div class="drawer-card">
+              <div class="drawer-label">Primed Epoch</div>
+              <div id="dPrimed" class="drawer-value">—</div>
+            </div>
+            <div class="drawer-card">
+              <div class="drawer-label">Needs Priming</div>
+              <div id="dNeedsPriming" class="drawer-value">—</div>
+            </div>
+            <div class="drawer-card">
+              <div class="drawer-label">Live</div>
+              <div id="dLive" class="drawer-value">—</div>
+            </div>
+            <div class="drawer-card">
+              <div class="drawer-label">Banned</div>
+              <div id="dBanned" class="drawer-value">—</div>
+            </div>
+            <div class="drawer-card full">
+              <div class="drawer-label">Pending Deposits</div>
+              <pre id="dPendingDeposits" class="raw-json">—</pre>
+            </div>
+            <div class="drawer-card full">
+              <div class="drawer-label">Pending Withdrawals</div>
+              <pre id="dPendingWithdrawals" class="raw-json">—</pre>
+            </div>
+          </div>
+        </div>
+
+        <div class="drawer-section">
+          <details class="debug">
+            <summary>Raw JSON</summary>
+            <pre id="dRaw" class="raw-json">{}</pre>
+          </details>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    (function () {
+      const searchEl = document.getElementById('validatorSearch');
+      const statusEl = document.getElementById('statusFilter');
+      const tbody = document.getElementById('validatorsTbody');
+      const rowsCount = document.getElementById('rowsCount');
+
+      const drawer = document.getElementById('validatorDrawer');
+      const backdrop = document.getElementById('drawerBackdrop');
+      const closeBtn = document.getElementById('drawerClose');
+      const drawerTitle = document.getElementById('drawerTitle');
+      const drawerSubtitle = document.getElementById('drawerSubtitle');
+      const drawerLoading = document.getElementById('drawerLoading');
+      const drawerContent = document.getElementById('drawerContent');
+
+      const dMoniker = document.getElementById('dMoniker');
+      const dEpoch = document.getElementById('dEpoch');
+      const dValidator = document.getElementById('dValidator');
+      const dOwner = document.getElementById('dOwner');
+      const dOperator = document.getElementById('dOperator');
+
+      const dWebsite = document.getElementById('dWebsite');
+      const dDescription = document.getElementById('dDescription');
+      const dTwitter = document.getElementById('dTwitter');
+      const dGithub = document.getElementById('dGithub');
+      const dEmail = document.getElementById('dEmail');
+      const dLogo = document.getElementById('dLogo');
+
+      const dVStake = document.getElementById('dVStake');
+      const dDStake = document.getElementById('dDStake');
+      const dVShares = document.getElementById('dVShares');
+      const dDShares = document.getElementById('dDShares');
+      const dVDeposit = document.getElementById('dVDeposit');
+      const dVWithdrawal = document.getElementById('dVWithdrawal');
+
+      const dPrimed = document.getElementById('dPrimed');
+      const dNeedsPriming = document.getElementById('dNeedsPriming');
+      const dLive = document.getElementById('dLive');
+      const dBanned = document.getElementById('dBanned');
+      const dPendingDeposits = document.getElementById('dPendingDeposits');
+      const dPendingWithdrawals = document.getElementById('dPendingWithdrawals');
+      const dRaw = document.getElementById('dRaw');
+
+      if (!tbody) return;
+      const rows = Array.from(tbody.querySelectorAll('tr'));
+
+      function asText(value, fallback = '—') {
+        if (value === null || value === undefined) return fallback;
+        const s = String(value).trim();
+        if (!s || s === 'None' || s === 'undefined' || s === 'null') return fallback;
+        return s;
+      }
+
+      function fmtBool(value) {
+        if (value === true) return 'Yes';
+        if (value === false) return 'No';
+        return '—';
+      }
+
+      function safeUrl(url) {
+        if (!url) return null;
+        try {
+          const u = new URL(String(url), window.location.origin);
+          if (u.protocol === 'https:' || u.protocol === 'http:') {
+            return u.href;
+          }
+        } catch (_) {}
+        return null;
+      }
+
+      function renderSafeLink(url, label) {
+        const safe = safeUrl(url);
+        if (!safe) return '—';
+        const a = document.createElement('a');
+        a.href = safe;
+        a.target = '_blank';
+        a.rel = 'noreferrer noopener';
+        a.textContent = label || safe;
+        return a.outerHTML;
+      }
+
+      function applyFilters() {
+        const q = (searchEl.value || '').trim().toLowerCase();
+        const st = statusEl.value;
+        let visible = 0;
+
+        rows.forEach((row) => {
+          const status = row.getAttribute('data-status') || '';
+          const hay = row.getAttribute('data-search') || '';
+          const okStatus = st === 'all' || status === st;
+          const okSearch = !q || hay.includes(q);
+          const show = okStatus && okSearch;
+          row.style.display = show ? '' : 'none';
+          if (show) visible += 1;
+        });
+
+        if (rowsCount) rowsCount.textContent = String(visible);
+      }
+
+      function openDrawerSkeleton(address, label) {
+        drawerTitle.textContent = asText(label, 'Validator');
+        drawerSubtitle.textContent = asText(address);
+        drawerLoading.textContent = 'Loading validator details...';
+        drawerLoading.classList.remove('hidden');
+        drawerContent.classList.add('hidden');
+        drawer.classList.add('open');
+        backdrop.classList.add('open');
+        drawer.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove('open');
+        backdrop.classList.remove('open');
+        drawer.setAttribute('aria-hidden', 'true');
+      }
+
+      function fillDetail(data) {
+        drawerTitle.textContent = asText(data.moniker, 'Validator');
+        drawerSubtitle.textContent = asText(data.address || data.validator);
+
+        dMoniker.textContent = asText(data.moniker);
+        dEpoch.textContent = asText(data.current_epoch);
+        dValidator.textContent = asText(data.validator || data.address);
+        dOwner.textContent = asText(data.owner);
+        dOperator.textContent = asText(data.operator);
+
+        dWebsite.innerHTML = renderSafeLink(data.website, asText(data.website));
+        dDescription.textContent = asText(data.description);
+        dTwitter.textContent = asText(data.twitter);
+        dGithub.textContent = asText(data.github);
+        dEmail.textContent = asText(data.email);
+        dLogo.innerHTML = renderSafeLink(data.logo_uri, asText(data.logo_uri));
+
+        dVStake.textContent = asText(data.v_stake);
+        dDStake.textContent = asText(data.d_stake);
+        dVShares.textContent = asText(data.v_shares);
+        dDShares.textContent = asText(data.d_shares);
+        dVDeposit.textContent = asText(data.v_deposit);
+        dVWithdrawal.textContent = asText(data.v_withdrawal);
+
+        dPrimed.textContent = asText(data.e_primed);
+        dNeedsPriming.textContent = fmtBool(data.needs_priming);
+        dLive.textContent = fmtBool(data.live);
+        dBanned.textContent = asText(data.banned);
+
+        dPendingDeposits.textContent = data.self_stake_pending_deposits
+          ? JSON.stringify(data.self_stake_pending_deposits, null, 2)
+          : '—';
+
+        dPendingWithdrawals.textContent = data.self_stake_pending_withdrawals
+          ? JSON.stringify(data.self_stake_pending_withdrawals, null, 2)
+          : '—';
+
+        dRaw.textContent = JSON.stringify(data.raw || data, null, 2);
+
+        drawerLoading.classList.add('hidden');
+        drawerContent.classList.remove('hidden');
+      }
+
+      async function loadDetail(address, label) {
+        openDrawerSkeleton(address, label);
+
+        try {
+          const res = await fetch(`/api/genlayer/validators/${encodeURIComponent(address)}`, {
+            method: 'GET',
+            headers: {
+              'Accept': 'application/json'
+            },
+            credentials: 'same-origin'
+          });
+
+          const data = await res.json().catch(() => ({}));
+
+          if (!res.ok) {
+            throw new Error(data && data.error ? data.error : 'Failed to load validator details');
+          }
+
+          fillDetail(data);
+        } catch (err) {
+          drawerLoading.textContent = 'Failed to load validator details';
+          console.error(err);
+        }
+      }
+
+      rows.forEach((row) => {
+        row.addEventListener('click', () => {
+          const address = row.getAttribute('data-address');
+          const label = row.children[1]?.textContent?.trim() || 'Validator';
+          if (address) {
+            loadDetail(address, label);
+          }
+        });
+      });
+
+      if (searchEl) searchEl.addEventListener('input', applyFilters);
+      if (statusEl) statusEl.addEventListener('change', applyFilters);
+      if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
+      if (backdrop) backdrop.addEventListener('click', closeDrawer);
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') closeDrawer();
+      });
+
+      applyFilters();
+    })();
+  </script>
+</body>
+</html>
