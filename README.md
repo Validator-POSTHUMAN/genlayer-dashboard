@@ -1,92 +1,48 @@
 # GenLayer Validators Dashboard
 
-A minimal dashboard for viewing **GenLayer** validators.
+Dashboard for GenLayer validator data using `genlayer-js`.
 
-## Features
+## What changed
 
-- GenLayer validators list
-- summary by status:
-  - total
-  - active
-  - quarantined
-  - banned
-  - pending
-- epoch information block
-- search and status filter
-- validator detail drawer on row click
-- lazy-loaded validator details
-- cached list and cached detail responses
-- safe execution of only allowed GenLayer CLI commands
+- separate pages for **Testnet Asimov** and **Testnet Bradbury**
+- network switcher in the header
+- backend data source moved to `genlayer-js` through a Node bridge
+- validator drawer loads details from the currently selected network
 
-## Data Source
+## Routes
 
-The dashboard uses the local GenLayer CLI:
+- `/dashboard/genlayer/validators/asimov`
+- `/dashboard/genlayer/validators/bradbury`
+- `/api/genlayer/validators/asimov`
+- `/api/genlayer/validators/bradbury`
+- `/api/genlayer/validators/asimov/<address>`
+- `/api/genlayer/validators/bradbury/<address>`
 
-```bash
-/usr/bin/genlayer staking validators --all --network testnet-asimov
-/usr/bin/genlayer staking epoch-info --network testnet-asimov
-/usr/bin/genlayer staking validator-info <address> --debug --network testnet-asimov
-```
-
-## Requirements
-
-- Python 3.10+
-- GenLayer CLI installed at:
-  - `/usr/bin/genlayer`
-- access to `testnet-asimov`
-
-## Installation
-
-### 1. Install Python dependencies
+## Install
 
 ```bash
 pip install -r requirements.txt
-```
-
-### 2. Verify GenLayer CLI
-
-
-```bash 
-/usr/bin/genlayer staking validators --all --network testnet-asimov
-```
-
-### 3. Create .env
-
-```text
-GENLAYER_NETWORK=testnet-asimov
-GENLAYER_LIST_TTL=90
-GENLAYER_DETAIL_TTL=180
-```
-
-### 4. Run the server
-
-```bash
+npm install
 uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
 ```
-Open in browser
 
-http://127.0.0.1:8000/dashboard/genlayer/validators
-
-## Project Structure
+Open:
 
 ```text
-app/
-  main.py
-  genlayer_service.py
-  routes/
-    genlayer_validators.py
-templates/
-  genlayer_validators.html
-requirements.txt
-.env
+http://127.0.0.1:8000/dashboard/genlayer/validators/asimov
 ```
-## Security
 
-- fixed CLI binary: /usr/bin/genlayer
-- only whitelisted commands are allowed
-- only testnet-asimov is allowed
-- validator address is validated before CLI execution
-- subprocess calls use timeout
-- internal CLI errors are not fully exposed to the user
+## Notes
 
+The Python backend calls `app/node_bridge/genlayer_bridge.mjs`, which uses:
 
+- `createClient`
+- `testnetAsimov`
+- `testnetBradbury`
+- `getEpochInfo`
+- `getActiveValidators`
+- `getQuarantinedValidators`
+- `getBannedValidators`
+- `getValidatorInfo`
+
+If `node_modules` is missing, run `npm install` in the project root first.

@@ -24,7 +24,7 @@ app.add_middleware(SecurityHeadersMiddleware)
 
 @app.get("/", include_in_schema=False)
 def root():
-    return RedirectResponse(url="/dashboard/genlayer/validators")
+    return RedirectResponse(url="/dashboard/genlayer/validators/asimov")
 
 
 @app.get("/health")
