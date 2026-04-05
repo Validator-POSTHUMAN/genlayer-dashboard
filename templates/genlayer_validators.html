@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <link rel="icon" type="image/x-icon" href="{{ url_for('static', path='favicon.ico') }}?v=2">
+  <link rel="shortcut icon" type="image/x-icon" href="{{ url_for('static', path='favicon.ico') }}?v=2">
+  <link rel="icon" href="{{ url_for('static', path='favicon.ico') }}">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ page_title }}</title>
   <style>
@@ -487,7 +490,7 @@
         </div>
       </div>
       <div class="card top-panel">
-        <h2 class="section-title">getEpochInfo()</h2>
+        <h2 class="section-title">Epoch Info</h2>
         <div class="metric-grid">
           <div>
             <div class="metric-row"><div class="metric-key">Epoch</div><div class="metric-value">{{ epoch.current_epoch or "—" }}</div></div>
@@ -561,13 +564,14 @@
         <tbody id="validatorsTbody">
           {% for row in validators %}
           <tr
+            class="validator-row"
             data-address="{{ row.address }}"
             data-status="{{ row.status }}"
             data-search="{{ (row.moniker or row.validator or '')|lower }} {{ row.address|lower }} {{ (row.owner or '')|lower }} {{ (row.operator or '')|lower }}"
           >
             <td class="rank-cell">
               <div class="validator-head">
-                <span class="validator-rank">{{ row.index }}</span>
+                <span class="validator-rank js-rank">{{ row.index }}</span>
                 <span class="validator-logo">
                   {% if row.logo_uri %}
                   <img src="{{ row.logo_uri }}" alt="{{ row.moniker if row.moniker and row.moniker != '—' else 'Validator' }}" loading="lazy" referrerpolicy="no-referrer" onerror="this.closest('.validator-logo').innerHTML='{{ (row.moniker or row.address or 'V')[0:1]|upper }}'">
@@ -754,6 +758,17 @@
         const cls = asText(status, 'unknown').toLowerCase();
         return `<span class="badge ${cls}">${asText(label, 'Unknown')}</span>`;
       }
+      function reindexVisibleValidatorRows() {
+        const rows = Array.from(document.querySelectorAll('tr.validator-row'))
+          .filter(row => row.style.display !== 'none' && !row.hidden);
+
+        rows.forEach((row, index) => {
+          const rankEl = row.querySelector('.js-rank');
+          if (rankEl) {
+            rankEl.textContent = String(index + 1);
+          }
+        });
+      }
       function applyFilters() {
         const q = (searchEl.value || '').trim().toLowerCase();
         const st = statusEl.value;
@@ -768,6 +783,7 @@
           if (show) visible += 1;
         });
         if (rowsCount) rowsCount.textContent = String(visible);
+        reindexVisibleValidatorRows();
       }
       function openDrawerSkeleton(address, label) {
         drawerTitle.textContent = asText(label, 'Validator');
@@ -836,7 +852,10 @@
       rows.forEach((row) => {
         row.addEventListener('click', () => {
           const address = row.getAttribute('data-address');
-          const label = row.children[0]?.textContent?.trim() || 'Validator';
+          const label =
+            row.querySelector('.validator-name')?.textContent?.trim() ||
+            row.getAttribute('data-address') ||
+            'Validator';
           if (address) loadDetail(address, label);
         });
       });
